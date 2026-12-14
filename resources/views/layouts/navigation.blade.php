@@ -12,9 +12,18 @@
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                    <x-nav-link :href="route('peralatan.index')" :active="request()->routeIs('peralatan.*')">
+                        Peralatan
                     </x-nav-link>
+                    <x-nav-link :href="route('transaksi.index')" :active="request()->routeIs('transaksi.*')">
+                        Peminjaman
+                    </x-nav-link>
+                        @if(auth()->user()->isAdmin())
+                    <x-nav-link :href="route('laporan.transaksi')" target="_blank">
+                        Laporan PDF
+                    </x-nav-link>
+                    @endif
+                    
                 </div>
             </div>
 
